@@ -24,6 +24,7 @@ _On Comet this can be run through the batch script cna_cluster.sh, open to modif
 `python src/clustering/parallel_masking.py <raw_zarr_path> <output_zarr_path> <clusters_path> --n_jobs 8 —plot`
 The raw zarr path is for the original zarr file used for training (‘raw’ subfolder), the output is the save filename. Recommend putting this in the same zarr container as the original but named ‘mask’ or similar. The clusters path is for the nspz produced in step 2. —plot is an optional flag for plotting and —n_jobs lets you specify the parallel cores. 
 If you want to mask just the vesicles rather than the full clusters (which tends to black out the whole bouton) then pass the hough_transformed path instead of the npz clusters file. 
+_On Comet this is run via `cna_mask.sh`_
 4. Once you are happy with the mask, this can then be chopped into crops with the cluster centre as the centrepoint of the crop, in order to produce a set of training data. 
 Run this with: `python src/clustering/crop_clusters_parallel.py --raw_path <zarr_predict> --masked_path <zarr_masked> --npz <clustering_npz> --out_dir <output_filename> --n_jobs 8`
 5. Then you need to create the labels. This can be done with `python get_cluster_counts.py <clusters.npz> <prediction.zarr> <output.csv>` This will create a csv file with the name and save location specified in the output.csv argument. This will contain cluster ids, positive counts.
