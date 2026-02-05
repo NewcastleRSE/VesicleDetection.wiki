@@ -11,7 +11,7 @@ This is utilising the number of PC+ (activated) vesicles in the synapse as a lab
 The pipeline for data generation:
 
 1. Run the base vesicle detection model prediction over your training data file. To do this, run `python apply.py <raw file> <trained model checkpoint> n` where the raw file expects a zarr, and the model checkpoint should be taken from a previous successful training run. ’n’ is a flag to prevent visualisation of results, this can be set to ‘y’ instead to output a visualisation.
-On Comet this is run through comet_predict.sh. Modify this script to change the input parameters as you desire, then submit to the queue with `sbatch comet_predict.sh`._
+_On Comet this is run through comet_predict.sh. Modify this script to change the input parameters as you desire, then submit to the queue with `sbatch comet_predict.sh`._
 2. Run the results through a clustering algorithm DBscan. We have found the best parameter set for this so far to be eps: 6, ms: 60.
 From the base directory of the repository, run:
 `python src/clustering/cluster_vesicles [prediction_path] [clusters_path] [eps] [min_samples]`
