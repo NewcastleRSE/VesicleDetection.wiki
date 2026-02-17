@@ -27,4 +27,5 @@ If you want to mask just the vesicles rather than the full clusters (which tends
 _On Comet this is run via `cna_mask.sh`_
 4. Once you are happy with the mask, this can then be chopped into crops with the cluster centre as the centrepoint of the crop, in order to produce a set of training data. 
 Run this with: `python src/clustering/crop_clusters_parallel.py --raw_path <zarr_predict> --masked_path <zarr_masked> --npz <clustering_npz> --out_dir <output_filename> --n_jobs 8`
+_On comet run this via `cna_cropclusters.sh`_
 5. Then you need to create the labels. This can be done with `python get_cluster_counts.py <clusters.npz> <prediction.zarr> <output.csv>` This will create a csv file with the name and save location specified in the output.csv argument. This will contain cluster ids, positive counts.
