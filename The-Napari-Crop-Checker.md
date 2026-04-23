@@ -1,4 +1,4 @@
-# Napari Crop Checking Tool
+## Napari Crop Checking Tool
 
 This documentation is for the crop checking tool that is part of the Vesicle Detection - Synaptic Activation Prediction pipeline. 
 
