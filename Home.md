@@ -11,6 +11,7 @@ Large EM images may need to be made more manageable by cropping into smaller seg
 #### Converting tiff to zarr
 The EM images generally come in tiff format, but the pipeline is expecting a .zarr format. There are two different functions for converting the tif to a zarr, depending on whether you intend the image to be used for training the Vesicle detection model, or to be used with a pre-trained model to generate a prediction for feeding through to the Synaptic Activation Prediction model.
 To use the conversion functions, you need to fill in the config files in `config/tiff_to_zarr_predict_config.yaml` or `config/tiff_to_zarr_train_config.yaml` with the paths to the file to be converted, and the output filename ass well as setting any offset and resolution. Once the config files have been set, the image can be processed by running either `python src/processing/pre_processing/tiff_to_zarr_predit.py` or `python src/processing/pre_processing/tiff_to_zarr_predit.py` 
+The outputted zarr should then be ready to pass to the data pipeline for the synaptic activation detection, or to the vesicle detection model training depending on whether you used predict or train.
 
 ## Generating labelled data for synaptic activation detection
 
