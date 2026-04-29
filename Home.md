@@ -8,7 +8,7 @@ This wiki will be used to store instructions for use of the code and information
 Large EM images may need to be made more manageable by cropping into smaller segments to run through the pipeline, or may have areas with large artefacts that are better ignored. The function `src/processing/pre_processing/crop.py` Lets you crop an image by passing it the image name and cropping ranges, and optionally the output filename. 
 `python src/processing/pre_processing/crop.py “path_to_crop” -r “[[xmin, xmax],[ymin,ymax],[zmin,zmax]]”`  
 
-#### Converting tiff to zarr*
+#### Converting tiff to zarr
 The EM images generally come in tiff format, but the pipeline is expecting a .zarr format. There are two different functions for converting the tif to a zarr, depending on whether you intend the image to be used for training the Vesicle detection model, or to be used with a pre-trained model to generate a prediction for feeding through to the Synaptic Activation Prediction model.
 To use the conversion functions, you need to fill in the config files in `config/tiff_to_zarr_predict_config.yaml` or `config/tiff_to_zarr_train_config.yaml` with the paths to the file to be converted, and the output filename ass well as setting any offset and resolution. Once the config files have been set, the image can be processed by running either `python src/processing/pre_processing/tiff_to_zarr_predit.py` or `python src/processing/pre_processing/tiff_to_zarr_predit.py` 
 
