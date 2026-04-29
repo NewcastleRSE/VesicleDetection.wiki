@@ -2,6 +2,11 @@
 
 This wiki will be used to store instructions for use of the code and information about decisions made in development to aid future users.
 
+## Useful functions
+
+*Generating standalone crop* 
+Large EM images may need to be made more manageable by cropping into smaller segments to run through the pipeline, or may have areas with large artefacts that are better ignored. The function `src/processing/preprocessing/crop.py` Lets you crop an image by passing it the image name and cropping ranges, and optionally the output filename. 
+`python src/processing/preprocessing/crop.py “path_to_crop” -r “[[xmin, xmax],[ymin,ymax],[zmin,zmax]]”`  
 
 ## Generating labelled data for synaptic activation detection
 
