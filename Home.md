@@ -27,7 +27,7 @@ The results should appear within the raw zarr file, under <raw_zarr>/predict/Pre
 This can use either the Hough_transformed output or the candidates.csv. We have found the best parameter set for the Hough_transformed (voxel based) so far to be eps: 6, ms: 60, while for the candidates.csv (vesicle centroid based) eps: 15, ms: 10 seems to be more effective.
 From the base directory of the repository, run:
 `python src/clustering/cluster_vesicles [prediction_path] [clusters_path] [eps] [min_samples]`
-where the prediction path is the path to the zarr predict folder produced by step 1. The clusters_path is the save file name. 
+where the prediction path is the path to the zarr predict folder produced by step 1 if you want to cluster using the Hough transformed voxels, OR the candidates csv file which should be in the same folder as the Hough transformed data. The clusters_path is the save file name. 
 If you wish to run for multiple parameters as a scan to find what works best, there is a shell script `cluster_loop.sh` which can be edited for the range of parameters to try, and then run from the clustering directory with `./cluster_loop.sh`.
 _On Comet this can be run through the batch script cna_cluster.sh, open to modify the input parameters then submit with `sbatch cna_cluster.sh`.
 3. The clustering will produce an `.npz` file. This can then be used to create a masked zarr file. To do this run:
