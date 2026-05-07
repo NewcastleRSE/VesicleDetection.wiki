@@ -30,7 +30,7 @@ Example use:
 ```python
 
 python src/clustering/cluster_crop_pipeline.py \
-    --predictions_path /<path_to_project>/CorrelatingNeuronalActivity/VesicleDetection/data/<volume_id>crop.zarr/predict/Predictions/<date>/candidates.csv \
+    --predictions_path /<path_to_project>/CorrelatingNeuronalActivity/VesicleDetection/data/<volume_id>crop.zarr/predict/Predictions/<date> \
     --eps 15 \
     --min_samples 10 \
     --raw_path /<path_to_project>/CorrelatingNeuronalActivity/VesicleDetection/data/<volume_id>crop.zarr/predict/ \
