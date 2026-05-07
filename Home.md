@@ -57,7 +57,7 @@ _On Comet this can be run through the batch script cna_cluster.sh, open to modif
 
 2b. The clustering will produce an `.npz` file. This can then be used to create a masked zarr file. To do this run:
 `python src/clustering/parallel_masking.py <raw_zarr_path> <output_zarr_path> <clusters_path> --n_jobs 8 —plot`
-The raw zarr path is for the original zarr file used for training (‘raw’ subfolder), the output is the save filename. Recommend putting this in the same zarr container as the original but named ‘mask’ or similar. The clusters path is for the nspz produced in step 2. —plot is an optional flag for plotting and —n_jobs lets you specify the parallel cores. 
+The raw zarr path is for the original zarr file used for training (‘raw’ subfolder), the output is the save filename. Recommend putting this in the same zarr container as the original but named ‘mask’ or similar. The clusters path is for the npz file produced in step 2a. —plot is an optional flag for plotting and —n_jobs lets you specify the parallel cores. 
 If you want to mask just the vesicles rather than the full clusters (which tends to black out the whole bouton) then pass the hough_transformed path instead of the npz clusters file. 
 _On Comet this is run via `cna_mask.sh`_
 
